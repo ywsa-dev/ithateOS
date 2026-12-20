@@ -21,6 +21,18 @@ start:
     int 0x13
     jc disk_error
 
+enable_a20:
+    mov ax, 0x2401
+    int 0x15
+    jnc a20_enabled
+    in al, 0x92
+    test al, 2
+    jnz a20_enabled
+    or al, 2
+    and al, 0xFE
+    out 0x92, al
+
+a20_enabled:
     cli
     lgdt [gdt_descriptor]
 
